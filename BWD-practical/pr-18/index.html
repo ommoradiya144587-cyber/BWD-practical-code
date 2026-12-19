@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subject Info with Arrays</title>
+</head>
+<body>
+  <h2>Select a Subject</h2>
+  <select id="subjectSelect" onchange="showSubjectInfo()">
+    <option value="">-- Choose Subject --</option>
+    <option value="0">HTML5 &amp; CSS3</option>
+    <option value="1">JavaScript</option>
+    <option value="2">C Programming</option>
+  </select>
+  <div id="infoBox" style="margin-top:15px;"></div>
+  <script>
+    const subjects = [
+      { name: "HTML5 & CSS3", desc: "Structure and style web pages with semantic tags, Flexbox, and Grid." },
+      { name: "JavaScript", desc: "Adds interactivity, form validation, and DOM manipulation to websites." },
+      { name: "C Programming", desc: "Teaches core logic, loops, arrays, functions, and memory basics." }
+    ];
+    function showSubjectInfo() {
+      const idx = document.getElementById("subjectSelect").value;
+      const box = document.getElementById("infoBox");
+      if (idx === "") {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `<h3>${subjects[idx].name}</h3><p>${subjects[idx].desc}</p>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Headphones</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; padding: 30px; }
+    nav a {
+      text-decoration: none;
+      color: #334155;
+      margin-right: 18px;
+      padding: 6px 10px;
+      transition: color 0.3s, background 0.3s;
+    }
+    nav a:hover { background: #e2e8f0; color: #0f172a; border-radius: 4px; }
+    .product-box {
+      max-width: 360px;
+      margin-top: 25px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-box:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+    .product-box::before {
+      content: "NEW";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .product-box img { width: 100%; border-radius: 6px; transition: filter 0.3s ease; }
+    .product-box img:hover { filter: brightness(1.08); }
+    .btn-buy {
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn-buy:hover { background: #1d4ed8; }
+    .btn-buy:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">Support</a>
+  </nav>
+  <div class="product-box">
+    <img src="https://via.placeholder.com/340x180?text=Wireless+Headphones" alt="Headphones">
+    <h3>PulseX Wireless Headphones</h3>
+    <p>Active noise cancellation and 30-hour battery life.</p>
+    <button class="btn-buy">Buy Now</button>
+  </div>
+</body>
+</html>

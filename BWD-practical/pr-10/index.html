@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Location &amp; Iframe</title>
+</head>
+<body>
+  <h1>College Campus Information</h1>
+  <button onclick="getLocation()">Show My Current Location</button>
+  <p id="loc">Location coordinates will appear here.</p>
+  <h2>Embedded Map / Page (Iframe)</h2>
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=72.77%2C21.14%2C72.88%2C21.22&layer=mapnik" width="400" height="220" title="Campus Area Map"></iframe>
+  <p><strong>Purpose of iframe:</strong> An inline frame embeds another HTML document or map inside the current webpage without leaving the page.</p>
+  <script>
+    function getLocation() {
+      const out = document.getElementById("loc");
+      if (!navigator.geolocation) {
+        out.textContent = "Geolocation is not supported by this browser.";
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => out.textContent = `Latitude: ${pos.coords.latitude.toFixed(4)}, Longitude: ${pos.coords.longitude.toFixed(4)}`,
+        () => out.textContent = "Permission denied or location unavailable."
+      );
+    }
+  </script>
+</body>
+</html>

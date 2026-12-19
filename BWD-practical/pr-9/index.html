@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas and SVG</title>
+</head>
+<body>
+  <h2>HTML5 Canvas</h2>
+  <canvas id="myCanvas" width="320" height="160" style="border:1px solid black;"></canvas>
+  <h2>SVG College Emblem</h2>
+  <svg width="120" height="120" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="50" fill="#1e3a8a" />
+    <polygon points="60,25 95,45 60,65 25,45" fill="#facc15" />
+    <text x="60" y="92" font-size="14" fill="white" text-anchor="middle">FCA</text>
+  </svg>
+  <script>
+    const c = document.getElementById("myCanvas");
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#dbeafe";
+    ctx.fillRect(20, 20, 100, 60);
+    ctx.beginPath();
+    ctx.arc(180, 50, 30, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(20, 110);
+    ctx.lineTo(280, 110);
+    ctx.stroke();
+    ctx.font = "16px Arial";
+    ctx.fillStyle = "#000";
+    ctx.fillText("Canvas Shapes", 20, 140);
+  </script>
+</body>
+</html>

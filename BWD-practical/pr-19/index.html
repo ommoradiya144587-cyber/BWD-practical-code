@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+</head>
+<body>
+  <h2>Student Registration</h2>
+  <form id="regForm" onsubmit="return validateForm(event)">
+    <label>Name: <input type="text" id="name"></label><br><br>
+    <label>Email: <input type="text" id="email"></label><br><br>
+    <label>Password (min 6 chars): <input type="password" id="password"></label><br><br>
+    <label>Gender:
+      <input type="radio" name="gender" value="Male"> Male
+      <input type="radio" name="gender" value="Female"> Female
+    </label><br><br>
+    <button type="submit">Submit</button>
+  </form>
+  <p id="msg" style="font-weight:bold;"></p>
+  <script>
+    function validateForm(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const msg = document.getElementById("msg");
+
+      if (name === "") {
+        msg.style.color = "red";
+        msg.textContent = "Please enter your name.";
+        return false;
+      }
+      if (!email.includes("@") || !email.includes(".")) {
+        msg.style.color = "red";
+        msg.textContent = "Please enter a valid email address.";
+        return false;
+      }
+      if (pass.length < 6) {
+        msg.style.color = "red";
+        msg.textContent = "Password must be at least 6 characters long.";
+        return false;
+      }
+      if (!gender) {
+        msg.style.color = "red";
+        msg.textContent = "Please select a gender.";
+        return false;
+      }
+      msg.style.color = "green";
+      msg.textContent = "Registration validated successfully!";
+      return true;
+    }
+  </script>
+</body>
+</html>
